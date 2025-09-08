@@ -25,9 +25,14 @@
                     $somaDePares = array_sum($numerosPares);
                 }
             }
+            echo "Os números pares desse intervalo são: <br>";
+            for ($i_par=0; $i_par < count($numerosPares); $i_par++) { 
+                
+                echo "$numerosPares[$i_par] - ";
+            }
             $teste[] = $somaDePares;
             $soma = end($teste);
-            echo "A soma dos números pares de 0 à $numero é: $soma";
+            echo "<br><br> A soma dos números pares de 0 à $numero é: $soma";
         } else {
             echo 'Comece indicando um número';
         }

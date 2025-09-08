@@ -1,6 +1,5 @@
 <?php
-$dataNascimento = intval($_POST['data_nascimento']);
-$dataHoje = intval(date('Y-m-d'));
+
 ?>
 
 <!DOCTYPE html>
@@ -21,15 +20,28 @@ $dataHoje = intval(date('Y-m-d'));
     </div>
     <div id="resultado">
         <?
-        $idadeAtual = $dataHoje - $dataNascimento;
-        if ($idadeAtual < 18){?>
-        <p>Você ainda não pode tirar a habilitação!</p>
-        <p>Restam <? echo 18 - $idadeAtual?> ano(s) para ser possível iniciar o processo.</p>
-        <?} else if ($idadeAtual == '') {?> 
-            <p></p>
-        <?} else {?>
-            <p>Você já pode iniciar o processo para tirar a habilitação!</p>
-        <?}?>
+        if(!empty($_POST)){
+            $dataNascimento = intval($_POST['data_nascimento']);
+            $dataHoje = intval(date('Y-m-d'));
+
+            $idadeAtual = $dataHoje - $dataNascimento;
+            $idadeIdeal = 18;
+            $anosQueFaltam = $idadeIdeal - $idadeAtual;
+
+            if ($idadeAtual < 18){
+                echo "<p>Você ainda não pode tirar a habilitação!</p>
+                <p>Restam $anosQueFaltam ano(s) para ser possível iniciar o processo.</p>";
+            } else if ($idadeAtual >= 18) {
+                echo "<p>Você já pode iniciar o processo para tirar a habilitação!</p>";
+            } else if ($dataNascimento == ""){
+                echo "";
+            } else {
+                echo "";
+            }
+        } else {
+            echo "";
+        }
+        ?>
         
     </div>
 </body>

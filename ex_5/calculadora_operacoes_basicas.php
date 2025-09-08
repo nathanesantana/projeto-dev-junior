@@ -1,12 +1,5 @@
-<?php
-$numero1 = floatval($_POST['numero1']);
-$numero2 = floatval($_POST['numero2']);
-$operacao = $_POST['operacoes'];
-
-?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,37 +26,44 @@ $operacao = $_POST['operacoes'];
 
             <button type="submit">Calcular</button>
         </form>     
-    </div>
+    </div><br>
 
     <?
-        switch ($operacao) {
-            case 'soma':
-                $resultado = $numero1 + $numero1;
-                echo  "O resultado da soma é: $resultado";
-                break;
+        if(!empty($_POST)){
+            $numero1 = floatval($_POST['numero1']);
+            $numero2 = floatval($_POST['numero2']);
+            $operacao = $_POST['operacoes'];
 
-            case 'subtracao':
-                $resultado = $numero1 - $numero2;
-                echo  "O resultado da subtração é: $resultado";
-                break;
+                switch ($operacao) {
+                case 'soma':
+                    $resultado = $numero1 + $numero2;
+                    echo  "O resultado da soma é: $resultado";
+                    break;
 
-            case 'multiplicacao':
-                $resultado = $numero1 * $numero2;
-                echo  "O resultado da multiplicação é: $resultado";
-                break;
+                case 'subtracao':
+                    $resultado = $numero1 - $numero2;
+                    echo  "O resultado da subtração é: $resultado";
+                    break;
 
-            case 'divisao':
-                $resultado = $numero1 / $numero2;
-                echo  "O resultado da divisão é: $resultado";
-                break;
+                case 'multiplicacao':
+                    $resultado = $numero1 * $numero2;
+                    echo  "O resultado da multiplicação é: $resultado";
+                    break;
 
-            case '':
-                echo  "";
-                break;
+                case 'divisao':
+                    $resultado = $numero1 / $numero2;
+                    echo  "O resultado da divisão é: $resultado";
+                    break;
 
-            default:
-                echo "A operação selecionada não existe no programa";
-                break;
+                case '':
+                    echo  "";
+                    break;
+
+                default:
+                    echo "A operação selecionada não existe no programa";
+                    break;
+                }
+        
         }
     ?>
 </body>
